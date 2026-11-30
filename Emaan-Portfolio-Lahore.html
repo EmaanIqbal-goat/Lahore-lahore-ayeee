@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emaan Iqbal | Portfolio</title>
+  <style>
+/* Lahore-inspired colours and simple CSS animations */
+:root { --red:#b91c30; --orange:#ff6925; --gold:#ffbd38; --cream:#fff0d8; --dark:#701526; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--cream); color:var(--dark); font-family:Arial,sans-serif; }
+a { color:inherit; text-decoration:none; }
+header { display:flex; justify-content:space-between; align-items:center; padding:20px 7%; border-bottom:2px dashed var(--red); }
+.logo { font:bold 30px Georgia,serif; }
+nav { display:flex; gap:24px; font-size:14px; }
+nav a:hover { color:var(--orange); }
+.hero { background:var(--red); color:var(--cream); padding:65px 8%; display:flex; align-items:center; justify-content:space-between; gap:40px; min-height:650px; overflow:hidden; }
+.intro { animation:reveal 1s ease both; }
+.eyebrow { font-size:12px; letter-spacing:3px; font-weight:bold; }
+h1,h2,h3 { font-family:Georgia,serif; }
+h1 { font-size:clamp(75px,12vw,170px); line-height:.83; letter-spacing:-5px; margin:35px 0; }
+h1 em { color:var(--gold); }
+.tagline { font-size:24px; line-height:1.4; }
+.button { display:inline-block; background:var(--gold); color:var(--dark); padding:15px 24px; border-radius:40px; transition:transform .3s; }
+.button:hover { transform:translateY(-5px); }
+.arch { width: min(390px,100%); min-height:460px; flex-shrink:0; border:3px dashed var(--gold); border-radius:50% 50% 12px 12px; background:var(--orange); display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; box-shadow:inset 0 0 0 12px var(--red),inset 0 0 0 15px var(--gold); }
+.flower { width:220px; height:220px; border:12px dotted var(--gold); border-radius:50%; display:grid; place-items:center; background:repeating-radial-gradient(circle,var(--red) 0 8px,var(--orange) 9px 14px,var(--gold) 15px 18px); animation:spin 24s linear infinite; }
+.flower span { font-size:130px; color:var(--cream); text-shadow:3px 3px var(--red); }
+.small-flower { position:absolute; top:35px; right:20px; font-size:55px; color:var(--gold); animation:float 3s ease-in-out infinite; }
+.arch p { font-size:42px; margin:15px 0 5px; }
+.arch small { letter-spacing:3px; }
+.banner { overflow:hidden; background:var(--gold); padding:18px 0; border-block:2px dashed var(--red); }
+.moving { width:max-content; white-space:nowrap; font-weight:bold; letter-spacing:3px; animation:marquee 18s linear infinite; }
+.section { padding:80px 8%; scroll-margin-top:20px; }
+h2 { font-size:clamp(44px,7vw,85px); line-height:1; margin:20px 0 30px; }
+h2 em { color:var(--red); }
+.about { position:relative; }
+.about > p:not(.eyebrow) { max-width:680px; font-size:21px; line-height:1.8; }
+.stitch { font-size:40px; color:var(--orange); letter-spacing:12px; margin-top:30px; }
+.education { background:var(--orange); color:var(--dark); }
+.details,.cards { display:flex; gap:24px; flex-wrap:wrap; }
+.details > div { flex:1 1 200px; border:2px dashed var(--dark); padding:25px; border-radius:16px; background:var(--gold); }
+.details small { letter-spacing:2px; }
+h3 { font-size:28px; margin:16px 0 8px; }
+.cards article { flex:1 1 260px; border:2px solid var(--red); border-radius:20px; padding:18px; transition:transform .3s,box-shadow .3s; }
+.cards article:hover { transform:translateY(-8px); box-shadow:8px 8px 0 var(--gold); }
+.cards p { line-height:1.6; }
+.art { height:240px; border-radius:12px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.crochet { background:var(--gold); gap:20px; }
+.yarn { width:130px; height:130px; border-radius:50%; background:repeating-linear-gradient(45deg,var(--red) 0 5px,#f74c42 6px 10px,var(--dark) 11px 12px); border:5px solid var(--red); animation:float 4s ease-in-out infinite; }
+.crochet span { font-size:85px; color:var(--red); }
+.fashion { background:var(--red); }
+.fashion svg { height:90%; transition:transform .4s; }
+article:hover svg { transform:scale(1.08); }
+footer { text-align:center; background:var(--red); color:var(--cream); padding:35px 15px; border-top:6px dotted var(--gold); }
+footer a { text-decoration:underline; }
+@keyframes reveal { from { opacity:0; transform:translateY(35px); } to { opacity:1; transform:translateY(0); } }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes float { 50% { transform:translateY(-12px); } }
+@keyframes marquee { to { transform:translateX(-50%); } }
+/* Scroll reveals on browsers that support CSS scroll animations */
+@supports (animation-timeline:view()) { .section h2,.cards article { animation:reveal linear both; animation-timeline:view(); animation-range:entry 0% entry 65%; } }
+@media(max-width:760px) { .hero { flex-direction:column; align-items:flex-start; min-height:auto; } .arch { align-self:center; min-height:380px; } nav { gap:12px; } .section { padding:55px 7%; } h1 { letter-spacing:-3px; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+
+.art {overflow:hidden;} .art img {width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;} article:hover .art img {transform:scale(1.06);}
+
+.dhol-side{position:fixed;top:47%;width:100px;height:145px;z-index:8;cursor:pointer;outline-offset:3px;filter:drop-shadow(2px 5px 5px #70152655)}
+.dhol-left{left:0}.dhol-right{right:0}.dhol-right svg{transform:scaleX(-1)}
+.dhol-side svg{width:100%;height:100%;overflow:visible}.drum,.stick-a,.stick-b{transform-box:fill-box;transform-origin:center}.stick-a,.stick-b{transform-origin:bottom center}.dhol-side:hover .drum,.dhol-side:focus .drum{animation:beat .22s infinite alternate}.dhol-side:hover .stick-a,.dhol-side:focus .stick-a{animation:strike .32s infinite alternate}.dhol-side:hover .stick-b,.dhol-side:focus .stick-b{animation:strike .32s .16s infinite alternate-reverse}.burst{opacity:0}.dhol-side:hover .burst,.dhol-side:focus .burst{animation:burst .45s infinite}.dhol-label{display:block;text-align:center;font:bold 9px Arial;color:#701526;background:#ffbd38;border-radius:12px;padding:4px;margin:0 9px;opacity:0}.dhol-side:hover .dhol-label,.dhol-side:focus .dhol-label{opacity:1}@keyframes beat{to{transform:rotate(4deg) scale(1.035)}}@keyframes strike{from{transform:rotate(-25deg)}to{transform:rotate(23deg)}}@keyframes burst{50%{opacity:1}100%{opacity:0;transform:translateY(-5px)}}@media(max-width:1000px){.dhol-side{width:57px;height:90px;top:55%}}@media(max-width:600px){.dhol-side{width:43px;height:65px;top:65%}.dhol-label{display:none}}
+
+.truck-road{position:relative;overflow:hidden;width:100%;height:260px;background:linear-gradient(#ffb83e 0 83%,#63332a 83%);border:5px solid #ffce56;border-radius:16px;cursor:pointer;container-type:inline-size;margin:20px auto;max-width:1000px}.truck-road:after{content:'';position:absolute;bottom:15px;left:0;width:100%;border-top:3px dashed #ffe6a0}.lahori-truck{position:absolute;bottom:30px;left:0;width:min(390px,85%);z-index:2;transition:none}.truck-road:hover .lahori-truck{animation:driveAway 3.5s ease-in forwards}@keyframes driveAway{from{left:0}to{left:101%}}.truck-wheel{transform-box:fill-box;transform-origin:center}.truck-road:hover .truck-wheel{animation:truckroll .65s linear infinite}@keyframes truckroll{to{transform:rotate(360deg)}}.truck-hint{color:#751522;font-size:13px;font-weight:bold;padding:8px}.truck-road svg{display:block;width:100%;height:auto}@media(prefers-reduced-motion:reduce){.lahori-truck{transition:none}.truck-wheel{animation:none!important}}
+
+.about{isolation:isolate;overflow:hidden}.lahore-landmarks{position:absolute;right:1%;bottom:0;width:48%;z-index:-1;opacity:.36;transform:translateY(12px);transition:transform .6s,opacity .6s;pointer-events:none}.about:hover .lahore-landmarks{transform:translateY(-8px);opacity:.58}.about>p:not(.eyebrow){position:relative;text-shadow:0 0 8px #fff0d8,0 0 12px #fff0d8}.pushers{opacity:0}.truck-road:hover .pushers{animation:emerge .8s ease-out forwards}.truck-road:hover .lahori-truck{animation:driveAway 4.5s .8s ease-in forwards}.truck-road:hover .truck-wheel{animation-delay:.8s}.truck-road:hover .leg{transform-box:fill-box;transform-origin:top center;animation:walk .45s .8s ease-in-out infinite alternate}.truck-road:hover .leg.two{animation-direction:alternate-reverse}@keyframes emerge{0%{opacity:0;transform:translate(55px,-35px)}35%{opacity:1}100%{opacity:1;transform:translate(0,0)}}@keyframes walk{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}@media(max-width:650px){.lahore-landmarks{width:90%;opacity:.22}.about:hover .lahore-landmarks{opacity:.3}} 
+</style>
+</head>
+<body><div class="dhol-side dhol-left" tabindex="0" aria-label="Hover to animate a Punjabi dhol drum"><svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wood1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6bd69"/><stop offset=".35" stop-color="#a84a16"/><stop offset=".65" stop-color="#74300e"/><stop offset="1" stop-color="#d98c3e"/></linearGradient><radialGradient id="skin1"><stop stop-color="#fff1cc"/><stop offset=".8" stop-color="#d9b27a"/><stop offset="1" stop-color="#96633b"/></radialGradient></defs><g class="drum" transform="rotate(-18 60 78)"><path d="M25 48 Q60 33 95 48 L95 108 Q60 123 25 108Z" fill="url(#wood1)" stroke="#582b18" stroke-width="2"/><path d="M32 58 Q60 47 88 58 M32 68 Q60 57 88 68 M32 91 Q60 103 88 91 M32 99 Q60 111 88 99" fill="none" stroke="#f7b65c" opacity=".55"/><ellipse cx="25" cy="78" rx="15" ry="32" fill="url(#skin1)" stroke="#6b3a20" stroke-width="4"/><ellipse cx="95" cy="78" rx="15" ry="32" fill="url(#skin1)" stroke="#6b3a20" stroke-width="4"/><path d="M25 47 L95 58 L25 69 L95 80 L25 91 L95 102 L25 109 M95 47 L25 58 L95 69 L25 80 L95 91 L25 102 L95 109" fill="none" stroke="#f6dfac" stroke-width="2.4"/><path d="M42 105 l-4 20 m20 -15 l0 23 m20 -28 l4 20" stroke="#a91727" stroke-width="3"/><g fill="#e83432" stroke="#ffbd38" stroke-width="2"><circle cx="38" cy="126" r="6"/><circle cx="58" cy="134" r="6"/><circle cx="82" cy="126" r="6"/></g></g><path class="stick-a" d="M8 15 Q1 36 18 56" fill="none" stroke="#603313" stroke-width="5" stroke-linecap="round"/><path class="stick-b" d="M110 12 L101 50" stroke="#9b5725" stroke-width="4" stroke-linecap="round"/><g class="burst" stroke="#ffbd38" stroke-width="4" stroke-linecap="round"><path d="M15 38 L5 30 M30 33 L27 20 M100 39 L113 30 M90 32 L94 20"/></g></svg><span class="dhol-label">DHOL DHAMAKA!</span></div><div class="dhol-side dhol-right" tabindex="0" aria-label="Hover to animate a Punjabi dhol drum"><svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wood2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6bd69"/><stop offset=".35" stop-color="#a84a16"/><stop offset=".65" stop-color="#74300e"/><stop offset="1" stop-color="#d98c3e"/></linearGradient><radialGradient id="skin2"><stop stop-color="#fff1cc"/><stop offset=".8" stop-color="#d9b27a"/><stop offset="1" stop-color="#96633b"/></radialGradient></defs><g class="drum" transform="rotate(-18 60 78)"><path d="M25 48 Q60 33 95 48 L95 108 Q60 123 25 108Z" fill="url(#wood2)" stroke="#582b18" stroke-width="2"/><path d="M32 58 Q60 47 88 58 M32 68 Q60 57 88 68 M32 91 Q60 103 88 91 M32 99 Q60 111 88 99" fill="none" stroke="#f7b65c" opacity=".55"/><ellipse cx="25" cy="78" rx="15" ry="32" fill="url(#skin2)" stroke="#6b3a20" stroke-width="4"/><ellipse cx="95" cy="78" rx="15" ry="32" fill="url(#skin2)" stroke="#6b3a20" stroke-width="4"/><path d="M25 47 L95 58 L25 69 L95 80 L25 91 L95 102 L25 109 M95 47 L25 58 L95 69 L25 80 L95 91 L25 102 L95 109" fill="none" stroke="#f6dfac" stroke-width="2.4"/><path d="M42 105 l-4 20 m20 -15 l0 23 m20 -28 l4 20" stroke="#a91727" stroke-width="3"/><g fill="#e83432" stroke="#ffbd38" stroke-width="2"><circle cx="38" cy="126" r="6"/><circle cx="58" cy="134" r="6"/><circle cx="82" cy="126" r="6"/></g></g><path class="stick-a" d="M8 15 Q1 36 18 56" fill="none" stroke="#603313" stroke-width="5" stroke-linecap="round"/><path class="stick-b" d="M110 12 L101 50" stroke="#9b5725" stroke-width="4" stroke-linecap="round"/><g class="burst" stroke="#ffbd38" stroke-width="4" stroke-linecap="round"><path d="M15 38 L5 30 M30 33 L27 20 M100 39 L113 30 M90 32 L94 20"/></g></svg><span class="dhol-label">DHOL DHAMAKA!</span></div>
+  <header>
+    <a class="logo" href="#home">EI ✿</a>
+    <nav><a href="#about">About</a><a href="#education">Education</a><a href="#interests">Interests</a></nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="intro">
+        <p class="eyebrow">A LITTLE COLOUR, A LITTLE CREATIVITY.</p>
+        <h1>Emaan<br><em>Iqbal.</em></h1>
+        <p class="tagline">Rooted in Lahore.<br>Growing in Islamabad.</p>
+        <a class="button" href="#about">Discover my story ↓</a>
+      </div>
+      <div class="arch" aria-hidden="true">
+        <div class="flower"><span>✿</span></div>
+        <div class="small-flower">✿</div>
+        <p>لاہور</p><small>STITCHED WITH LOVE</small>
+      </div>
+    </section>
+    <div class="banner"><div class="moving">✿ LAHORE &nbsp; ✿ CROCHET &nbsp; ✿ FASHION &nbsp; ✿ CREATIVITY &nbsp; ✿ LAHORE &nbsp; ✿ CROCHET &nbsp; ✿ FASHION &nbsp; ✿ CREATIVITY &nbsp; </div></div>
+    <section class="about section" id="about"><svg class="lahore-landmarks" viewBox="0 0 600 310" aria-hidden="true"><circle cx="330" cy="130" r="115" fill="#ffbd38" opacity=".55"/><g fill="#b91c30" stroke="#8e2530" stroke-width="2"><path d="M25 260V155H355V260Z"/><path d="M105 155Q65 120 145 75Q225 120 185 155M190 155Q155 105 230 52Q305 105 270 155M275 155Q245 120 315 82Q385 120 345 155" fill="#fff0d8"/><g id="minaret"><path d="M35 260V65H58V260Z"/><path d="M29 65Q46 25 64 65Z" fill="#ff9b32"/><path d="M27 92H66V103H27ZM27 150H66V161H27Z" fill="#ffbd38"/></g><use href="#minaret" x="310"/><use href="#minaret" x="65" y="-12"/><use href="#minaret" x="245" y="-12"/><path d="M193 260V210Q230 157 267 210V260Z" fill="#fff0d8"/><path d="M115 260V215Q140 180 165 215V260M290 260V215Q315 180 340 215V260" fill="#ffb83e"/></g><g fill="#e77b31" stroke="#a83b27" stroke-width="2"><path d="M423 260L450 232H550L580 260Z"/><path d="M452 232Q480 210 486 172L491 62H509L514 172Q520 210 548 232Z"/><path d="M486 62L500 22L514 62Z"/><path d="M480 85H520V94H480ZM478 132H522V141H478Z" fill="#ffda79"/><path d="M500 96V211" stroke="#fff0d8" stroke-width="5"/></g><path d="M10 262H590" stroke="#a83b27" stroke-width="4"/></svg>
+      <p class="eyebrow">01 / MY STORY</p>
+      <h2>From Lahore,<br><em>with love.</em></h2>
+      <p>I am Emaan Iqbal, a first-semester BSCSEV student at Air University. I am originally from Lahore and currently living in Islamabad for my studies. I love the vibrant colours of Lahore and expressing my creativity through crocheting and fashion designing.</p>
+      <div class="stitch" aria-hidden="true">✿ ❋ ✿ ❋ ✿</div>
+    </section>
+    <section class="education section" id="education">
+      <p class="eyebrow">02 / MY EDUCATION</p>
+      <h2>A new chapter.</h2>
+      <div class="details">
+        <div><small>UNIVERSITY</small><h3>Air University</h3><p>E-9 Campus, Islamabad</p></div>
+        <div><small>PROGRAM</small><h3>BSCSEV</h3><p>1st Semester</p></div>
+        <div><small>ROLL NUMBER</small><h3>2602983</h3><p>Emaan Iqbal</p></div>
+      </div>
+    </section>
+    <section class="section interests" id="interests">
+      <p class="eyebrow">03 / THINGS I LOVE</p>
+      <h2>Made with <em>passion.</em></h2>
+      <div class="cards">
+        <article><div class="art crochet"><img src="https://i0.wp.com/mezzacraft.com/wp-content/uploads/2024/02/mezzacraft-grannysquare-sweater-workshop-2-scaled.jpg?resize=800%2C600&amp;ssl=1" alt="Colourful handmade crochet sweater and granny squares"></div><h3>Crocheting</h3><p>I enjoy turning colourful yarn into handmade creations, one stitch at a time.</p></article>
+        <article><div class="art fashion"><img src="https://images.pexels.com/photos/9849320/pexels-photo-9849320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Fashion designer sketching with colorful fabrics"></div><h3>Fashion Designing</h3><p>I love exploring colours, fabrics and creative designs inspired by culture and personal style.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="truck-road" tabindex="0"><div class="truck-hint">Hover over the truck to send it on a Lahori ride!</div><div class="lahori-truck"><svg viewBox="-85 0 505 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Colourful Pakistani truck carrying Emaan Iqbal's name and roll number"><defs><pattern id="truckflowers" width="36" height="30" patternUnits="userSpaceOnUse"><rect width="36" height="30" fill="#087e80"/><path d="M18 2 Q30 8 18 15 Q6 8 18 2 M18 15 Q30 22 18 28 Q6 22 18 15" fill="#ffca38"/><circle cx="18" cy="15" r="4" fill="#e73549"/><path d="M0 15L7 8 14 15 7 22Z" fill="#fa7130"/></pattern></defs><path d="M12 158H402V176H12Z" fill="#26353a"/><rect x="15" y="30" width="270" height="130" rx="5" fill="#d62438" stroke="#682027" stroke-width="4"/><rect x="22" y="36" width="256" height="28" fill="url(#truckflowers)"/><rect x="22" y="130" width="256" height="23" fill="url(#truckflowers)"/><rect x="30" y="67" width="240" height="60" rx="10" fill="#fff0c1" stroke="#ff9d21" stroke-width="5"/><text x="150" y="91" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="24" fill="#a51e31">EMAAN IQBAL</text><text x="150" y="111" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="13" fill="#075e60">2602983 • BSCSEV</text><path d="M286 158V59Q325 8 364 59L382 106H404V158Z" fill="#f16c24" stroke="#812333" stroke-width="4"/><path d="M295 61Q325 27 356 61" fill="none" stroke="#ffdc48" stroke-width="12"/><path d="M300 69H354L371 105H300Z" fill="#a8e4e1" stroke="#174e55" stroke-width="5"/><path d="M328 70V104" stroke="#174e55" stroke-width="4"/><rect x="294" y="111" width="78" height="43" rx="5" fill="url(#truckflowers)"/><rect x="377" y="116" width="28" height="32" rx="4" fill="#d32a41"/><rect x="388" y="122" width="16" height="11" rx="3" fill="#fff6a4"/><path d="M15 29L27 15 39 29 51 15 63 29 75 15 87 29 99 15 111 29 123 15 135 29 147 15 159 29 171 15 183 29 195 15 207 29 219 15 231 29 243 15 255 29 267 15 280 29" fill="#ffca38" stroke="#bd2639" stroke-width="3"/><path d="M24 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="24" cy="172" r="3" fill="#ed3965"/><path d="M40 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="40" cy="172" r="3" fill="#ed3965"/><path d="M56 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="56" cy="172" r="3" fill="#ed3965"/><path d="M72 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="72" cy="172" r="3" fill="#ed3965"/><path d="M88 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="88" cy="172" r="3" fill="#ed3965"/><path d="M104 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="104" cy="172" r="3" fill="#ed3965"/><path d="M120 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="120" cy="172" r="3" fill="#ed3965"/><path d="M136 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="136" cy="172" r="3" fill="#ed3965"/><path d="M152 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="152" cy="172" r="3" fill="#ed3965"/><path d="M168 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="168" cy="172" r="3" fill="#ed3965"/><path d="M184 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="184" cy="172" r="3" fill="#ed3965"/><path d="M200 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="200" cy="172" r="3" fill="#ed3965"/><path d="M216 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="216" cy="172" r="3" fill="#ed3965"/><path d="M232 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="232" cy="172" r="3" fill="#ed3965"/><path d="M248 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="248" cy="172" r="3" fill="#ed3965"/><path d="M264 156v13" stroke="#ffda53" stroke-width="2"/><circle cx="264" cy="172" r="3" fill="#ed3965"/><g class="truck-wheel"><circle cx="75" cy="174" r="25" fill="#26232b" stroke="#15151a" stroke-width="4"/><circle cx="75" cy="174" r="15" fill="#f9b92e" stroke="#fff0c1" stroke-width="3"/><path d="M63 174h24 M75 162v24" stroke="#a6243c" stroke-width="4"/><circle cx="75" cy="174" r="5" fill="#087e80"/></g><g class="truck-wheel"><circle cx="340" cy="174" r="25" fill="#26232b" stroke="#15151a" stroke-width="4"/><circle cx="340" cy="174" r="15" fill="#f9b92e" stroke="#fff0c1" stroke-width="3"/><path d="M328 174h24 M340 162v24" stroke="#a6243c" stroke-width="4"/><circle cx="340" cy="174" r="5" fill="#087e80"/></g><g class="pushers"><g transform="translate(-55 0)"><g class="pusher"><ellipse cx="0" cy="105" rx="10" ry="12" fill="#b77a49"/><path d="M-11 102Q-9 85 9 94L12 101Z" fill="#33252a"/><path d="M-9 117L9 114L17 153L-15 153Z" fill="#f5dfac" stroke="#6e4533" stroke-width="2"/><path d="M5 122L23 132L40 117M8 128L26 139L42 125" fill="none" stroke="#b77a49" stroke-width="6" stroke-linecap="round"/><g class="leg one"><path d="M-8 151L-15 175L-23 190" fill="none" stroke="#f5dfac" stroke-width="10"/><path d="M-25 190h12" stroke="#392b2b" stroke-width="6"/></g><g class="leg two"><path d="M7 151L14 174L7 190" fill="none" stroke="#f5dfac" stroke-width="10"/><path d="M5 190h12" stroke="#392b2b" stroke-width="6"/></g></g></g><g transform="translate(-30 9)"><g class="pusher"><ellipse cx="0" cy="105" rx="10" ry="12" fill="#b77a49"/><path d="M-11 102Q-9 85 9 94L12 101Z" fill="#33252a"/><path d="M-9 117L9 114L17 153L-15 153Z" fill="#168d83" stroke="#6e4533" stroke-width="2"/><path d="M5 122L23 132L40 117M8 128L26 139L42 125" fill="none" stroke="#b77a49" stroke-width="6" stroke-linecap="round"/><g class="leg one"><path d="M-8 151L-15 175L-23 190" fill="none" stroke="#168d83" stroke-width="10"/><path d="M-25 190h12" stroke="#392b2b" stroke-width="6"/></g><g class="leg two"><path d="M7 151L14 174L7 190" fill="none" stroke="#168d83" stroke-width="10"/><path d="M5 190h12" stroke="#392b2b" stroke-width="6"/></g></g></g></g></svg></div></div><p>Made with love and a little Lahori colour.</p><a href="#home">Back to top ↑</a></footer>
+<p style="text-align:center;font-size:11px;padding:12px">Inspiration photographs: <a href="https://mezzacraft.com/granny-squares-join-for-design-and-plan-your-own-traditional-granny-square-sweater-workshop/">Mezzacraft</a> and <a href="https://www.pexels.com/photo/fashion-designer-working-on-sketches-laying-on-desk-9849320/">Ron Lach / Pexels</a>.</p></body>
+</html>
